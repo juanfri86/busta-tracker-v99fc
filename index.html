@@ -201,12 +201,7 @@ Per iniziare:
 4) Tocca un giorno per aggiungere giornata
 
 CCNL ${k} - Data ref ${O}
-`;Cc(W);let Z=window.open("about:blank","_blank");if(!Z){K("Popup bloccato");return}Z.document.write(`<html><head><title>${s}</title><style>body{font-family:monospace;padding:20px;white-space:pre-wrap} button{margin:8px;padding:10px 16px;border-radius:10px;border:1px solid #ccc;font-weight:bold;cursor:pointer} .green{background:#10B981;color:white;border:none}</style></head><body><pre>${W.replace(/</g,"&lt;")}</pre><div><button class="green" onclick="window.print()">STAMPA ${s}</button><button onclick="window.close()">Chiudi</button></div><script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
-</script>
-</body></html>`),Z.document.close(),K(`\uD83D\uDDA8️ Anteprima pronta • Nome: ${s}`);return}let z=V.trim()||"Non specificato",E=T.totOre||0,h=Object.entries(T.perFabbrica).map(([W,Z])=>` - ${W}: ${Z.tot}h (${Z.giorni} giorni)`).join(`
+`;Cc(W);let Z=window.open("about:blank","_blank");if(!Z){K("Popup bloccato");return}Z.document.write(`<html><head><title>${s}</title><style>body{font-family:monospace;padding:20px;white-space:pre-wrap} button{margin:8px;padding:10px 16px;border-radius:10px;border:1px solid #ccc;font-weight:bold;cursor:pointer} .green{background:#10B981;color:white;border:none}</style></head><body><pre>${W.replace(/</g,"&lt;")}</pre><div><button class="green" onclick="window.print()">STAMPA ${s}</button><button onclick="window.close()">Chiudi</button></div></body></html>`),Z.document.close(),K(`\uD83D\uDDA8️ Anteprima pronta • Nome: ${s}`);return}let z=V.trim()||"Non specificato",E=T.totOre||0,h=Object.entries(T.perFabbrica).map(([W,Z])=>` - ${W}: ${Z.tot}h (${Z.giorni} giorni)`).join(`
 `)||" (nessun dato)",N=[];if(T.totPermesso>0)N.push(` - Permesso: ${T.totPermesso}h`);if(T.totFerie>0)N.push(` - Ferie: ${T.totFerie}h`);if(T.totFestivi>0)N.push(` - Festivi: ${T.totFestivi}h`);let P=N.join(`
 `),B=T.perEntriesSorted.map(([W,Z])=>{let X=Z,ge=X.fabbriche.filter((Ke)=>Ke.ore>0).map((Ke)=>`${Ke.nome} ${Ke.ore}h`).join(" + "),ae=X.permesso??0,q=X.ferie??0,btFestRep=X.festivi??0,ye="";if(ae>0)ye+=` + Permesso ${ae}h`;if(q>0)ye+=` + Ferie ${q}h`;if(btFestRep>0)ye+=` + Festivi ${btFestRep}h`;let Re=btRound(X.fabbriche.reduce((Ke,xu)=>Ke+xu.ore,0)+ae+q+btFestRep);if(Re===0)Re=btHours(X.totOre);if(ge)return`${Ae(W)}: ${ge}${ye} (Tot ${Re}h)`;else if(ye)return`${Ae(W)}: ${ye.slice(3)} (Tot ${Re}h)`;else{if(X.tipo==="Permesso")return`${Ae(W)}: Permesso ${ae||Re}h (Tot ${Re}h)`;if(X.tipo==="Ferie")return`${Ae(W)}: Ferie ${q||Re}h (Tot ${Re}h)`;if(X.tipo==="Festivi")return`${Ae(W)}: Festivi ${btFestRep||Re}h (Tot ${Re}h)`;return`${Ae(W)}: ${X.tipo} ${Re}h`}}).join(`
 `)||"(nessun giorno)",Y=l?`${l} - ${f[l]?.descrizione} - Minimo ${f[l]?.minimo.toFixed(2)}€`:"Non selezionato",G=`Busta Tracker - CCNL ref: ${k} - ${ur(e)}
@@ -254,5 +249,10 @@ File: ${s}
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
