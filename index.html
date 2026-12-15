@@ -109,12 +109,12 @@ let btParseBusta=(rawText)=>{
   let viaggioLine=findLine(/Ore viaggio/i);let viaggioMatch=viaggioLine.match(/([\d.]+,\d+)\s*ORE/i);let viaggioOre=viaggioMatch?num(viaggioMatch[1]):0;
   let festNonGodute=0;lines.filter((line)=>/Festivit[aà]'?\s+non godute/i.test(line)).forEach((line)=>{let m=line.match(/([\d.]+,\d+)\s*GG/i);if(m)festNonGodute+=num(m[1])});
   let moneyLine=(regex)=>{let line=findLine(regex);let values=nums(line).filter((n)=>n>0&&n<100000);return values.length?values[values.length-1]:null};
-  let flatMoney=(regex)=>{let m=flat.match(regex);return m?num(m[1]):null};
-  let netto=moneyLine(/Netto del mese|Netto a pagare|Importo netto/i)||flatMoney(/NETTO(?:[s\s]*DEL[s\s]*MESE|[s\s]*A[s\s]*PAGARE)?[^0-9]{0,80}([\d.]+,\d{2})/i);
-  let competenze=moneyLine(/Totale competenze/i)||flatMoney(/TOTALE[s\s]*COMPETENZE[^0-9]{0,80}([\d.]+,\d{2})/i);
-  let imponibileIrpef=moneyLine(/Imponibile IRPEF/i)||flatMoney(/IMPONIBILE\s+IRPEF[^0-9]{0,60}([\d.]+,\d{2})/i);
-  let trattenute=flatMoney(/TOTALE[s\s]*TRATTENUTE[^0-9]{0,80}([\d.]+,\d{2})/i);
-  let arrotondamento=flatMoney(/ARROTONDAMENTO[^0-9]{0,80}([\d.]+,\d{2})/i);
+  let flatMoney=(regex)=>{let m=flat.match(regex);if(!m)return null;let window=flat.slice(m.index,m.index+260);let amounts=[...window.matchAll(/([\d.]+,\d{2})(?!\d)/g)].map((x)=>num(x[1])).filter((n)=>n!=null&&n>100);return amounts.length?amounts[0]:null};
+  let netto=flatMoney(/NETTO(?:[s\s]*DEL[s\s]*MESE|[s\s]*A[s\s]*PAGARE)/i);
+  let competenze=flatMoney(/TOTALE[s\s]*COMPETENZE/i);
+  let imponibileIrpef=moneyLine(/Imponibile IRPEF/i)||flatMoney(/IMPONIBILE\s+IRPEF[^0-9]{0,60}([\d.]+,\d{2})(?!\d)/i);
+  let trattenute=flatMoney(/TOTALE[s\s]*TRATTENUTE/i);
+  let arrotondamento=flatMoney(/ARROTONDAMENTO/i);
   if(netto==null&&competenze!=null&&trattenute!=null)netto=btRound(competenze-trattenute+(arrotondamento||0));
   let progressivoIrpef=null;let progIndex=lines.findIndex((line)=>/Imp\.?\s*IRPEF/i.test(line)&&/IRPEF pagata/i.test(line));if(progIndex>=0&&lines[progIndex+1]){let values=nums(lines[progIndex+1]).filter((n)=>n>0&&n<1000000);if(values.length>=3)progressivoIrpef=values[2]}
   return{nome:name,livello:level,periodo:periodKey,periodoLabel:periodMatch?periodMatch[1]+" "+periodMatch[2]:"",cutoff:cutoff,minimo:minimo,supAss:supAss,paga:paga,straord25:straord25,straord50:straord50,ferie:ferie,permessi:permessi,ferieAccrual:ferieAccrual,permAccrual:permAccrual,trasferta:btRound(trasferta),viaggioOre:viaggioOre,festNonGodute:festNonGodute,netto:netto,competenze:competenze,imponibileIrpef:imponibileIrpef,progressivoIrpef:progressivoIrpef,found:[name,level,minimo,paga,ferie,permessi].filter((v)=>v!==null&&v!=="").length};
