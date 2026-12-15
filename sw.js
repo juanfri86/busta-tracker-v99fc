@@ -1,4 +1,4 @@
-const CACHE = 'busta-tracker-v11-2';
+const CACHE = 'busta-tracker-v11-99';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
