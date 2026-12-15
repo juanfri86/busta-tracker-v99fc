@@ -107,7 +107,7 @@ let btParseBusta=(rawText)=>{
   let permAccrual=(exFsRatei||parRatei)&&periodMonth?Math.round(((exFsRatei?exFsRatei.maturato:0)+(parRatei?parRatei.maturato:0))/periodMonth*1000)/1000:null;
   let trasferta=0;lines.filter((line)=>/Trasferta.*Esente/i.test(line)).forEach((line)=>{let values=nums(line);if(values.length)trasferta+=values[values.length-1]});
   let viaggioLine=findLine(/Ore viaggio/i);let viaggioMatch=viaggioLine.match(/([\d.]+,\d+)\s*ORE/i);let viaggioOre=viaggioMatch?num(viaggioMatch[1]):0;
-  let festLine=findLine(/Festivit[aà]'?\s+non godute/i);let festMatch=festLine.match(/([\d.]+,\d+)\s*GG/i);let festNonGodute=festMatch?num(festMatch[1]):0;
+  let festNonGodute=0;lines.filter((line)=>/Festivit[aà]'?\s+non godute/i.test(line)).forEach((line)=>{let m=line.match(/([\d.]+,\d+)\s*GG/i);if(m)festNonGodute+=num(m[1])});
   return{nome:name,livello:level,periodo:periodKey,periodoLabel:periodMatch?periodMatch[1]+" "+periodMatch[2]:"",cutoff:cutoff,minimo:minimo,supAss:supAss,paga:paga,straord25:straord25,straord50:straord50,ferie:ferie,permessi:permessi,ferieAccrual:ferieAccrual,permAccrual:permAccrual,trasferta:btRound(trasferta),viaggioOre:viaggioOre,festNonGodute:festNonGodute,found:[name,level,minimo,paga,ferie,permessi].filter((v)=>v!==null&&v!=="").length};
 };
 window.__btParseBusta=btParseBusta;
@@ -151,7 +151,7 @@ let btApplyBusta=()=>{
   if(bp.ferie!=null)C(bp.ferie);if(bp.permessi!=null)L(bp.permessi);
   if(bp.cutoff)btSetSaldoDate(bp.cutoff);
   btSetCalc((cur)=>({...cur,supAss:bp.supAss!=null?bp.supAss:cur.supAss,ferieAccrual:bp.ferieAccrual||cur.ferieAccrual,permAccrual:bp.permAccrual||cur.permAccrual}));
-  if(bp.periodo)btSetExtras((cur)=>({...cur,[bp.periodo]:{trasferta:bp.trasferta||0,viaggioOre:bp.viaggioOre||0,festNonGodute:bp.festNonGodute||0}}));
+  if(bp.periodo)btSetExtras((cur)=>({...cur,[bp.periodo]:{trasferta:bp.trasferta||0,viaggioOre:bp.viaggioOre||0,festNonGoduteDays:bp.festNonGodute||0}}));
   btSetBustaPreview(null);K("✅ Dati busta paga caricati");
 };
 
